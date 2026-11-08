@@ -16,6 +16,9 @@ export const siteContentUpdatedIso = "2026-06-13";
 const routeContentDates: Record<string, string> = {
   "/blog/signing-the-lease-is-the-easy-part-waikato-office-relocation-guide": "2026-11-08",
   "/blog/downsizing-auckland-office-mid-lease": "2026-11-08",
+  "/locations/drury": "2026-11-08",
+  "/locations/paeroa": "2026-11-08",
+  "/locations/maraetai": "2026-11-08",
   "/blog/hamilton-waikato-office-moves-november-january": "2026-11-01",
   "/blog/removalist-auckland-what-the-job-actually-involves": "2026-11-01",
   "/blog/above-ground-floor-office-moves-auckland": "2026-10-18",
