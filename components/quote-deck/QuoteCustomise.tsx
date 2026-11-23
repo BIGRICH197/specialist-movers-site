@@ -18,6 +18,7 @@ import {
   cleaningOptionalExtras,
   type CleaningExtra,
 } from "@/lib/cleaning-schedule";
+import { isVipOfferLive, VIP_OFFER_END_TEXT } from "@/lib/promo";
 
 // Interactive add-ons + accept flow around a hosted quote. The add-ons live in a
 // purple panel ABOVE the quote (tick cleaning/packing/insurance). The quote table
@@ -380,7 +381,9 @@ export function QuoteCustomise({
                 <span className="mt-0.5 block text-[10px] text-white/55 sm:text-xs">
                   {packingQuoted ? (
                     <>
-                      Untick if you would rather pack yourself. The quoted packing price is the minimum price for a full pack to be eligible for our VIP upgrade.{" "}
+                      {isVipOfferLive()
+                        ? `Untick if you would rather pack yourself. Book by ${VIP_OFFER_END_TEXT} and a full pack gets our VIP upgrade with a free exit clean; the quoted packing price is the minimum price for a full pack to be eligible.`
+                        : "Untick if you would rather pack yourself."}{" "}
                       <a
                         href="/promotions"
                         target="_blank"
@@ -393,9 +396,13 @@ export function QuoteCustomise({
                     </>
                   ) : (
                     <>
-                      <span className="font-semibold text-brand-yellow">
-                        Book a full house pack with your move and your exit clean is free.
-                      </span>{" "}
+                      {isVipOfferLive() ? (
+                        <>
+                          <span className="font-semibold text-brand-yellow">
+                            Book a full house pack with your move by {VIP_OFFER_END_TEXT} and your exit clean is free.
+                          </span>{" "}
+                        </>
+                      ) : null}
                       {packingOffered
                         ? "Priced for your home. Tick to add it to your quote."
                         : "Tick to add it and our team will confirm the price."}{" "}

@@ -32,6 +32,7 @@ import { isEmailish, EMAIL_ERROR } from "@/lib/email";
 import { resolveQuoteRoute } from "@/lib/quote-route";
 import { regions } from "@/lib/regions";
 import type { JobType } from "@/lib/site-data";
+import { isVipOfferLive, VIP_OFFER_END_TEXT } from "@/lib/promo";
 
 type Props = { className?: string; compact?: boolean };
 
@@ -524,9 +525,11 @@ export function QuoteForm({
               </p>
               {/* The VIP offer was only visible on the contact step, after
                   they had already chosen no packing (Richard, 2026-11-02). */}
-              <span className="mt-1.5 inline-block rounded-full bg-brand-yellow px-2 py-0.5 text-xs font-bold text-brand-purple">
-                VIP offer: full house pack, exit clean included
-              </span>
+              {isVipOfferLive() ? (
+                <span className="mt-1.5 inline-block rounded-full bg-brand-yellow px-2 py-0.5 text-xs font-bold text-brand-purple">
+                  VIP offer to {VIP_OFFER_END_TEXT}: full house pack, exit clean included
+                </span>
+              ) : null}
             </div>
             <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-brand-purple/40" />
           </button>
@@ -1278,8 +1281,9 @@ export function QuoteForm({
               {/* The clean's value follows the bedrooms they picked, off the
                   cleaning grid. It said "$600+" for every home, which oversold
                   a 1-bedroom clean by more than double (Richard, 2026-11-02). */}
+              {isVipOfferLive() ? (
               <p className="rounded-lg border border-brand-yellow/70 bg-brand-yellow/25 px-3 py-2 text-xs leading-relaxed text-brand-purple">
-                <strong>VIP offer:</strong> book professional packing with your
+                <strong>VIP offer:</strong> book by {VIP_OFFER_END_TEXT} with professional packing for your
                 move and we&apos;ll upgrade you to VIP at no extra charge, with
                 the full exit clean on us. For{" "}
                 {f.bedrooms >= 4
@@ -1296,6 +1300,7 @@ export function QuoteForm({
                   Offer terms
                 </a>
               </p>
+              ) : null}
               <label className="flex cursor-pointer items-center gap-3">
                 <input
                   type="checkbox"
@@ -1506,7 +1511,7 @@ export function QuoteForm({
 
           {/* The VIP offer comes with any house pack, whether or not the
               cleaning box was ticked, so a pack always shows the free clean. */}
-          {packingCostExGst != null ? (
+          {packingCostExGst != null && isVipOfferLive() ? (
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-brand-purple">Exit clean</p>
@@ -1589,9 +1594,11 @@ export function QuoteForm({
         {/* A house quote without packing gets one more look at the VIP offer,
             priced off the clean for their bedrooms. Base table value, not the
             Hamilton zone callout, to keep the line simple (Richard, 2026-11-02). */}
-        {quoteMode === "house" && packingCostExGst == null ? (
+        {quoteMode === "house" && packingCostExGst == null && isVipOfferLive() ? (
           <div className="mt-4 space-y-1.5 rounded-xl border border-brand-yellow/70 bg-brand-yellow/25 px-4 py-4 text-sm leading-relaxed text-brand-purple sm:px-5">
-            <p className="font-bold">Upgrade to VIP with a full house pack.</p>
+            <p className="font-bold">
+              Upgrade to VIP with a full house pack, booked by {VIP_OFFER_END_TEXT}.
+            </p>
             <p>
               Book a full house pack with your move and we&apos;ll upgrade you to VIP
               at no extra charge, including the full exit clean, worth{" "}

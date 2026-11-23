@@ -40,6 +40,7 @@ import {
 } from "./hamilton-pricing-data";
 import { classifyServiceArea } from "./service-area";
 import type { ParsedPlaceAddress } from "./parse-place-address";
+import { isVipOfferLive } from "./promo";
 
 export type QuoteBranch = "auckland" | "hamilton" | "manual";
 
@@ -239,12 +240,12 @@ export function calculateHouseMove(input: HouseMoveInput): HouseMoveResult {
  *  exit clean is free. Until 2026-11-02 the form still charged for the clean
  *  when both boxes were ticked, while every email told the same customer it
  *  was on us. The form's packing option is the whole-house pack (3 packers,
- *  day before), so ticking it qualifies. */
+ *  day before), so ticking it qualifies. Ends after VIP_OFFER_END (lib/promo.ts). */
 function applyFreeCleanOffer(
   r: Omit<HouseMoveResult, "cleaningFreeWithPack" | "cleaningValueExGst">,
 ): HouseMoveResult {
   const cleaningValueExGst = r.cleaningCostExGst;
-  if (r.packingCostExGst === null || r.cleaningCostExGst === null) {
+  if (!isVipOfferLive() || r.packingCostExGst === null || r.cleaningCostExGst === null) {
     return { ...r, cleaningFreeWithPack: false, cleaningValueExGst };
   }
   const totalExGst = round2(r.totalExGst - r.cleaningCostExGst);

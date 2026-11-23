@@ -27,8 +27,12 @@ import {
 } from "@/lib/pricing-page-data";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site-config";
+import { isVipOfferLive, VIP_OFFER_END_TEXT } from "@/lib/promo";
 
 const PATH = "/pricing";
+
+// Re-render hourly so the dated VIP offer (lib/promo.ts) drops off on its own.
+export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageMetadata({
   title: {
@@ -332,15 +336,17 @@ export default function PricingPage() {
             materials. Part packs, such as just the kitchen, are priced by the hour. Exit cleaning is a fixed price from the start, set by
             bedrooms and bathrooms, and you can book it off the table below.
           </p>
-          <p className="mt-3 rounded-xl border border-brand-purple/15 bg-brand-purple/[0.03] p-4 text-sm leading-relaxed text-brand-purple/85">
-            <strong className="text-brand-purple">Current promotion:</strong> book a full house pack
-            with your move and the exit clean on your old home is free. The quoted packing price is
-            the minimum charge for the pack.{" "}
-            <Link href="/promotions" className="font-semibold text-brand-purple underline">
-              Offer terms
-            </Link>
-            .
-          </p>
+          {isVipOfferLive() ? (
+            <p className="mt-3 rounded-xl border border-brand-purple/15 bg-brand-purple/[0.03] p-4 text-sm leading-relaxed text-brand-purple/85">
+              <strong className="text-brand-purple">Until {VIP_OFFER_END_TEXT}:</strong> book a full house pack
+              with your move and the exit clean on your old home is free. The quoted packing price is
+              the minimum charge for the pack.{" "}
+              <Link href="/promotions" className="font-semibold text-brand-purple underline">
+                Offer terms
+              </Link>
+              .
+            </p>
+          ) : null}
           <TableShell>
             <thead>
               <tr>

@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { buildPageMetadata } from "@/lib/seo";
+import { isVipOfferLive, VIP_OFFER_END_TEXT } from "@/lib/promo";
+
+// Re-render hourly so the page says the dated offer has ended (lib/promo.ts).
+export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Promotions and offer terms",
@@ -42,7 +46,7 @@ const fullPackOffer: TermsSection[] = [
   {
     heading: "The fine print",
     bullets: [
-      "Available on house, apartment and townhouse moves in Auckland and Hamilton booked while the offer is running.",
+      `Available on house, apartment and townhouse moves in Auckland and Hamilton booked on or before ${VIP_OFFER_END_TEXT} 2026. The move itself can be later.`,
       "The full house pack, the move and the clean must be booked together on one booking. Part packs, such as just the kitchen, are priced by the hour and do not qualify; our standard $150 bundle discount applies to them instead.",
       "The free clean is the standard exit clean for the home being vacated. Cleaning add-ons from our cleaning schedule, such as carpets or a second oven, are charged at the listed price.",
       "One offer per booking. It cannot be combined with any other discount or promotion.",
@@ -87,8 +91,9 @@ export default function PromotionsPage() {
             VIP full-pack offer: free exit clean
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-purple/85">
-            Book a full house pack with your move and the exit clean on your old home is on us.
-            These are the terms behind that offer.
+            {isVipOfferLive()
+              ? `Book a full house pack with your move by ${VIP_OFFER_END_TEXT} and the exit clean on your old home is on us. These are the terms behind that offer.`
+              : `This offer ended on ${VIP_OFFER_END_TEXT}. Bookings made on or before that date keep it, on the terms below.`}
           </p>
           <div className="mt-6 space-y-6">
             {fullPackOffer.map((s) => (
