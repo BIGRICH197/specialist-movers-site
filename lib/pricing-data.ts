@@ -285,6 +285,27 @@ export const PIANO_SURCHARGES: Record<string, number> = {
   waiuku: 200,
 };
 
+// ── Piano "past the Auckland edge" (Auckland branch only) ──
+// Mirrors pricing.py PIANO_FRINGE_OOA_SUBURBS in the automation repo; change
+// both. Since 2026-07-17 the backend sends piano leads here to Taine for a
+// personalised quote: they sit inside the 80km line but past the practical
+// edge for a 2-man piano crew. The site never had the list, so it showed a
+// fixed in-town price ($290 upright to Warkworth, 2026-12-02) that the office
+// then had to walk back. Orewa, Waiwera and Pukekohe themselves stay in-scope.
+export const PIANO_FRINGE_OOA_SUBURBS = [
+  // North of Waiwera (SH1 + Matakana coast)
+  "puhoi", "pohuehue", "mahurangi", "ahuroa", "warkworth", "wellsford",
+  "matakana", "snells beach", "algies bay", "sandspit", "leigh", "omaha",
+  "point wells", "te hana", "tomarata",
+  // Rural north-west
+  "helensville", "kaukapakapa", "parakai", "south head", "wharehine", "tapora",
+  // South of Pukekohe
+  "pokeno", "tuakau", "bombay", "waiuku", "onewhero", "pukekawa", "aka aka",
+  "glenbrook", "waiau pa", "clarks beach", "patumahoe",
+  // Rural east / south-east
+  "beachlands", "maraetai", "clevedon", "kawakawa bay", "orere point",
+];
+
 // ── Piano stairs surcharge (excl GST, per flight) ──
 // $100 per set of more than 3 steps, either end, universal across retail,
 // trade and venue -- brain/context/pricing.md is the source. This said 80

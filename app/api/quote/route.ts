@@ -429,13 +429,17 @@ export async function POST(request: Request) {
     };
 
     const result = calculatePianoMove(input);
-    const customQuote = requiresCustomQuote(
-      body.pickupAddress,
-      body.dropoffAddress,
-      body.addressesVerified,
-      body.pickupParsed,
-      body.dropoffParsed,
-    );
+    // result.outOfAuckland also covers the piano-only fringe (Warkworth,
+    // Helensville, Beachlands...), which the shared branch check calls Auckland.
+    const customQuote =
+      result.outOfAuckland ||
+      requiresCustomQuote(
+        body.pickupAddress,
+        body.dropoffAddress,
+        body.addressesVerified,
+        body.pickupParsed,
+        body.dropoffParsed,
+      );
 
     const extraNotes = body.message?.trim()
       ? `\n\nCustomer notes:\n${body.message.trim()}`

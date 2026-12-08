@@ -19,6 +19,7 @@ import {
   PIANO_BASE,
   PIANO_STAIRS_PER_FLIGHT,
   PIANO_SURCHARGES,
+  PIANO_FRINGE_OOA_SUBURBS,
   TIER_1_RATES,
   TIER_2_RATES,
   TIER_2_SUBURBS,
@@ -517,11 +518,41 @@ function getAucklandPianoSurcharge(address: string): number {
   return highest;
 }
 
+// Same false-friend rules as pricing._keyword_in_address: "Bombay Road" in
+// Glen Eden is a street, not Bombay, and "Mt Albert" is not Albert.
+const FRINGE_MT_PREFIX_RX = /\b(?:mt|mount)\.?\s+$/;
+const FRINGE_STREET_TYPE_RX =
+  /^\s+(?:st|street|rd|road|ave|avenue|dr|drive|pl|place|cres|crescent|tce|terr|terrace|pde|parade|way|lane|ln|quay|grove|close|court|ct|rise|highway|hwy|blvd|boulevard|esplanade|mews|walk|heights|park)\b/;
+
+/** Word-boundary match, like pricing.address_contains_keyword, so "leigh"
+ * does not fire on "Ashleigh Street" nor "bombay" on "Bombay Road". */
+export function isPianoFringeOOA(...addresses: string[]): boolean {
+  const addr = addresses.map(normalize).join(" ");
+  return PIANO_FRINGE_OOA_SUBURBS.some((kw) => {
+    const rx = new RegExp(`\\b${normalize(kw).replace(/\s+/g, "\\s+")}\\b`, "g");
+    let m: RegExpExecArray | null;
+    while ((m = rx.exec(addr)) !== null) {
+      const start = m.index;
+      if (FRINGE_MT_PREFIX_RX.test(addr.slice(0, start))) continue;
+      if (FRINGE_STREET_TYPE_RX.test(addr.slice(start + m[0].length))) continue;
+      return true;
+    }
+    return false;
+  });
+}
+
 export function calculatePianoMove(input: PianoMoveInput): PianoMoveResult {
-  const branch = detectQuoteBranch(input.pickupAddress, input.dropoffAddress, {
+  let branch = detectQuoteBranch(input.pickupAddress, input.dropoffAddress, {
     pickupParsed: input.pickupParsed,
     dropoffParsed: input.dropoffParsed,
   });
+  // Past the Auckland edge: a personalised quote, never the in-town price.
+  if (
+    branch === "auckland" &&
+    isPianoFringeOOA(input.pickupAddress, input.dropoffAddress)
+  ) {
+    branch = "manual";
+  }
   const outOfAuckland = branch === "manual";
 
   const grandSize: GrandSize | null =
