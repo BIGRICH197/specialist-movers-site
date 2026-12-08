@@ -254,7 +254,7 @@ export const PIANO_BASE: Record<PianoType, number> = {
 
 // ── Grand piano base prices by size (excl GST, retail) ──
 // 2026-11-02 (Richard): the form asked only upright or grand, so every grand
-// priced at $550, including 7ft and concert grands that are $650 and $950 of
+// priced at $550, including 7ft and concert grands that are $650 and $1100 of
 // work. Mirrors pricing.py PIANO_BASE retail grand_small / grand_mid /
 // grand_concert in the automation repo; change both. Hamilton grands use the
 // same table, only the zone surcharge differs. "unsure" prices as the small
@@ -263,7 +263,7 @@ export type GrandSize = "small" | "mid" | "concert" | "unsure";
 export const GRAND_PIANO_BASE: Record<GrandSize, number> = {
   small: PIANO_BASE.grand,
   mid: 650,
-  concert: 950,
+  concert: 1100,
   unsure: PIANO_BASE.grand,
 };
 

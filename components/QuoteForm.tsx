@@ -1072,7 +1072,7 @@ export function QuoteForm({
                 </div>
               </div>
 
-              {/* Grands are priced by length ($550 / $650 / $950), and until
+              {/* Grands are priced by length ($550 / $650 / $1100), and until
                   2026-11-02 every grand quoted at $550 (Richard). */}
               {f.pianoType === "grand" && (
                 <div className="space-y-1.5">

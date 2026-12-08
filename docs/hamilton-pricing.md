@@ -75,7 +75,7 @@ Base prices by customer type and size:
 | Upright             | $290   | $220           | $300  |
 | Grand (up to 6ft)   | $550   | $550           | $650  |
 | Grand (6ft – 7.6ft) | $650   | $650           | $750  |
-| Concert (7.7ft+)    | $950   | $950           | $950  |
+| Concert (7.7ft+)    | $1100  | $1100          | $1100 |
 
 **Stairs:** +$100 per set (flights >3 steps, either end). Universal across retail, trade, and venue.
 Stairs with a turn: cannot quote, flag for manual review.
