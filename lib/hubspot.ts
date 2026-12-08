@@ -16,18 +16,19 @@ export const HUBSPOT_OWNERS = {
   matthew: OWNER_MATTHEW,
 };
 
-// Owner cover (Richard 2026-09-03): Taine is away, so the Auckland desk's new
-// leads go to Danielle as well — every new website lead is hers for now. The
-// master switch lives on the mini PC in `owner_cover.json` (specialist-movers
-// repo), which also re-owns any New-stage lead stamped wrong here within ~30
-// min; this constant just gets it right at creation. WHEN TAINE IS BACK, revert
-// BOTH: set "active": false there, and put OWNER_TAINE back here.
-const OWNER_AUCKLAND_DESK = OWNER_DANIELLE;
+// The Auckland desk. Used only for deals that are NOT new leads (see below).
+const OWNER_AUCKLAND_DESK = OWNER_TAINE;
 
-// Every deal is born owned: Hamilton leads go to Danielle, everything else
-// to the Auckland desk. The pricing engine's branch is checked first — it
-// recognises Hamilton suburbs the text signals miss, and the mini PC backstop
-// never overrides an owner once set, so a wrong stamp here would stick.
+// NEW LEADS ARE BORN UNOWNED (Richard 2026-12-08). Who gets a lead is decided
+// in one place, on the mini PC (new_deals.py: round robin + owner cover), which
+// stamps it within ~30 min. This site used to stamp a provisional owner first,
+// and HubSpot emailed that person "assigned to you" for a lead that was then
+// moved to someone else - Danielle got a notice for every lead while away.
+// A site copy of the rule also goes stale: it cannot read owner_cover.json.
+//
+// ownerFor is for deals created PAST the New stage (a book-in with no prior
+// deal lands Closed Won, where the mini PC never looks), so those still need
+// an owner at birth: Hamilton to Danielle, everything else to the Auckland desk.
 function ownerFor(params: {
   branch?: "auckland" | "hamilton" | "manual";
   sourcePage?: string;
@@ -188,8 +189,8 @@ export async function createHubSpotDeal(params: {
   /** Where the lead came from — shown in the deal title and note so it is
    *  findable, e.g. "Chat Bot". Defaults to "Website Quote". */
   source?: string;
-  /** Force a specific HubSpot owner id, overriding the branch-based routing
-   *  in ownerFor (e.g. chat-bot leads always go to Danielle). */
+  /** Owner for a deal created past the New stage (a book-in), overriding the
+   *  branch rule in ownerFor. Ignored for new leads, which are born unowned. */
   ownerId?: string;
   /** Deal stage id to create at. Defaults to "New"; book-ins pass
    *  STAGE_CLOSED_WON so a job booked in without a prior deal lands as won. */
@@ -212,8 +213,11 @@ export async function createHubSpotDeal(params: {
       dealstage: params.dealStage || STAGE_NEW,
       pick_up_deal: params.pickupAddress,
       drop_off_deal: params.dropoffAddress,
-      hubspot_owner_id: params.ownerId || ownerFor(params),
     };
+    // New leads carry no owner - the mini PC allocates them (see ownerFor).
+    const isNewLead = (params.dealStage || STAGE_NEW) === STAGE_NEW;
+    const owner = isNewLead ? "" : params.ownerId || ownerFor(params);
+    if (owner) properties.hubspot_owner_id = owner;
     const jobSource = jobSourceFor(params.serviceType);
     if (jobSource) properties.job_source = jobSource;
     const dealType = dealTypeFor(params.serviceType);

@@ -6,7 +6,7 @@ import {
   type HouseMoveInput,
   type PianoMoveInput,
 } from "@/lib/pricing";
-import { createHubSpotDeal, HUBSPOT_OWNERS } from "@/lib/hubspot";
+import { createHubSpotDeal } from "@/lib/hubspot";
 import { isDialable } from "@/lib/phone";
 import type { Attribution } from "@/lib/attribution";
 import { attributionNoteLines, classifyTrafficSource } from "@/lib/traffic-source";
@@ -242,7 +242,6 @@ async function executeTool(
       trafficSource: classifyTrafficSource(attribution),
       landingPage: attribution?.landingPage,
       attributionNote: attributionNoteLines(attribution).join("\n") || undefined,
-      ownerId: HUBSPOT_OWNERS.danielle,
       // Only when Joey actually asked -- an absent or unexpected value writes
       // nothing rather than guessing "upright" and under-quoting a grand.
       extraProperties:
