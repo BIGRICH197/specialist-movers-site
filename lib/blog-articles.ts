@@ -3354,6 +3354,75 @@ export const blogArticles: Record<string, BlogArticle> = {
       },
     ],
   },
+  "weekend-after-hours-or-staged-auckland-office-move": {
+    title: "Friday Night, Saturday Morning or Spread Across the Week: Picking the Right Move Window for Your Auckland Office",
+    sections: [
+      {
+        heading: "The Decision That Shapes Everything Else",
+        paragraphs: [
+          "You have signed the lease. The new address is locked in. Now comes the question every Auckland office manager eventually has to answer: when do we actually move?",
+          "The timing of an office relocation touches everything downstream. It affects how much your staff lose in productive hours, how long your IT systems are offline, what access conditions the two buildings will grant you, and whether the person who sets up your server rack is waiting on the furniture crew or the other way around.",
+          "There is no single right answer, but there is a right answer for your situation. This guide walks through the three main approaches, what each one genuinely costs, and how to work out which one fits your business.",
+        ],
+      },
+      {
+        heading: "What a Weekend Move Actually Looks Like",
+        paragraphs: [
+          "A Friday-evening start with a Saturday finish is the most common pattern for Auckland office relocations, and for good reason. Your staff are not in the building, the lifts are yours to use without coordinating around other tenants, and Monday morning arrives with desks in place.",
+          "The practical catch is that weekend access is not automatic. Many Auckland CBD buildings, and quite a few in Newmarket, Parnell and the North Shore business parks, require advance notice for after-hours lift access. Some buildings need a formal request submitted to the building manager five to ten working days ahead. A few charge a weekend access fee directly to the tenant. Find out what your outgoing and incoming landlords require before you book anything.",
+          "Weekend moves also tend to concentrate the work. If your fit-out is large or your floors are spread across multiple levels, a single weekend may not be enough time. Running out of hours on a Sunday afternoon, with half the workstations still at the old address, is a genuinely bad position to be in.",
+        ],
+      },
+      {
+        heading: "After-Hours Weekday Moves: the Underrated Option",
+        paragraphs: [
+          "Moving from 6pm on a Tuesday through to midnight, then finishing Wednesday evening, keeps disruption inside a narrow window on each day. Staff work normally until close of business, the building empties, and the crew comes in.",
+          "This approach suits businesses where even a weekend absence creates problems, or where the new tenancy is in a building that is busier on Saturdays than Monday to Friday. It also gives you a natural checkpoint each morning: you can see what moved overnight, flag anything that landed wrong, and brief the crew before the next run.",
+          "The honest cost of after-hours moves is crew hours. Evening and weekend rates apply, and because the work is split across multiple nights, your total crew time tends to be higher than a single-push weekend job. That said, the reduced downtime can make the numbers work, especially for client-facing businesses where a Monday outage has a direct revenue cost.",
+        ],
+      },
+      {
+        heading: "Staged Weekday Moves: When You Cannot Close the Office",
+        paragraphs: [
+          "Some businesses simply cannot stop. A staged move spreads the relocation across several weekday shifts, usually moving one department at a time while the rest of the office keeps running.",
+          "The sequencing here is what makes or breaks the whole thing. Start with the departments that have the least interdependency: storage rooms, meeting rooms, stationery and ancillary furniture. Leave your IT infrastructure, your reception desk and your most client-facing teams until the final stage, when the new space is ready to receive them properly.",
+          "Staged moves create a live business operating across two addresses simultaneously, sometimes for days. That means duplicate connectivity costs, staff split between sites, and a longer window where things can go wrong. If your team is small enough to genuinely keep running from one floor while another moves, staged can work well. If the split starts to slow people down, the hidden cost grows fast.",
+        ],
+      },
+      {
+        heading: "When IT and Furniture Get Out of Sequence",
+        paragraphs: [
+          "This is where most Auckland office moves lose time and temper. IT and furniture need to move in a specific order, and that order depends on which direction you are running.",
+          "If the furniture arrives first, your IT team has surfaces to work on and can run cabling before staff arrive. If IT arrives first, your server racks and networking gear sit on the floor while the crew works around them, which slows both teams down and creates real risk of damage.",
+          "The practical fix is a written sequence agreed between your IT contractor and your moving company before moving day. Know exactly when the desk runs will be complete on each floor, and book your IT team to arrive after that window, not at the same time. Build in a buffer. Lifts slow down when two crews are sharing them, delays at the loading dock are common in busy Auckland CBD buildings, and a 30-minute slip in furniture delivery can push your IT team into overtime.",
+          "If your IT team is internal, talk to them early. If you are using an external contractor, make sure they have the moving company's contact details and vice versa. No one should be finding out about a delay by walking into an empty room.",
+        ],
+      },
+      {
+        heading: "Building Access: the Detail Most People Leave Too Late",
+        paragraphs: [
+          "Auckland's commercial buildings vary enormously in what they will allow and when. Some buildings in the Viaduct and Wynyard Quarter have strict rules about moving through shared lobbies during business hours. Some North Shore office parks have loading docks that are booked weeks in advance. Some older buildings in Ponsonby and Grey Lynn have no freight lift at all, which means every piece of furniture travels in the passenger lift or up the stairs.",
+          "Get the access rules for both buildings in writing, early. Find out the freight lift dimensions, the loading dock hours, whether you need a building supervisor present, and whether there is a bond or access fee. If the building requires SiteWise certification for contractors working on-site, make sure your moving company holds it. Specialist Movers carries SiteWise Gold with a score above 90 per cent, which satisfies the requirements of most managed commercial buildings in Auckland.",
+          "Once you have the access windows confirmed, work backwards to set your move schedule. The building's constraints will often make the timing decision for you.",
+        ],
+      },
+      {
+        heading: "A Simple Way to Choose Your Approach",
+        paragraphs: [
+          "Start with two questions. First: can your business operate at all with desks and IT offline for a full day? If the answer is no, a weekend move is almost always the right call, because it keeps the outage inside non-working hours. If the answer is yes, staged or after-hours starts to look more attractive.",
+          "Second: how much of your move hinges on a single handover, like a server room cutover or a reception that must be live by a specific hour? Single-handover moves suit a weekend push, where you can plan the whole sequence in one go. Multi-handover moves, where different departments have different go-live requirements, often suit a staged approach with one department shifted at a time.",
+          "Whatever you choose, write the sequence down. List which team moves when, which crew shift covers each stage, and who makes the call if something runs late. A one-page plan shared with your moving company, your IT contractor and your building manager does more to protect Monday morning than any amount of good intentions.",
+        ],
+      },
+      {
+        heading: "Getting Started With a Quote",
+        paragraphs: [
+          "If you are still weighing up your options, talking to a moving company early is worth doing. A good mover will tell you honestly whether your timeline is realistic, flag access issues they have seen at buildings like yours, and help you think through the sequence before you commit to a date.",
+          "Specialist Movers works with Auckland businesses across all three timing models, operates seven days a week, and can usually get a quote back to you within about 15 minutes during business hours. Use the quote form on our website to describe your move, and we will come back with what the job looks like from our end.",
+        ],
+      },
+    ],
+  },
 };
 
 export function getBlogArticle(slug: string) {
