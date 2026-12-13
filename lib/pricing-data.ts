@@ -90,22 +90,20 @@ export const TIER_3_RATES: Record<CrewSize, { hourly: number; callout: number }>
   };
 
 // ── Suburb tier lists (lowercase for matching) ──
+// Silverdale, Dairy Flat, Kaukapakapa, Riverhead and Orewa came off this list
+// 2026-12-14 (Richard: "not out of town"). They price on the standard Auckland
+// table and stay in-area through AUCKLAND_SUBURB_KEYWORDS in service-area.ts.
 export const TIER_2_SUBURBS = [
   "papakura",
-  "silverdale",
-  "dairy flat",
   "warkworth",
   "wellsford",
   "waiwera",
   "waimauku",
   "helensville",
   "tahekeroa",
-  "kaukapakapa",
-  "riverhead",
   "beachlands",
   "maraetai",
   "whangaparaoa",
-  "orewa",
   "stanmore bay",
   "red beach",
 ];

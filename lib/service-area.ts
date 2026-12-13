@@ -69,6 +69,12 @@ const NON_NZ_KEYWORDS = [
 const AUCKLAND_SUBURB_KEYWORDS = [
   ...TIER_2_SUBURBS,
   ...TIER_3_SUBURBS,
+  // Off the tier 2 list since 2026-12-14 (standard Auckland rates), still in-area.
+  "silverdale",
+  "dairy flat",
+  "kaukapakapa",
+  "riverhead",
+  "orewa",
   "north shore",
   "waitakere",
   "waitākere",

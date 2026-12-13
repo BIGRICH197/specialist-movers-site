@@ -84,7 +84,7 @@ export function GET() {
       "Hamilton and the Waikato: two-person crew and truck $160 per hour,",
       "three-person crew $200 per hour.",
       "Flat every day of the week, so there is no cheaper midweek rate here.",
-      "Outer Auckland and out-of-town jobs (Papakura, Silverdale, Warkworth,",
+      "Outer Auckland and out-of-town jobs (Papakura, Beachlands, Warkworth,",
       "Pukekohe and similar): two-person crew $200 per hour, three-person $240.",
       "Callout is the same flat fee as Auckland, $80 (2 crew) or $100 (3),",
       "quoted excluding GST, wherever you are.",
