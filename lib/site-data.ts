@@ -611,4 +611,12 @@ export const blogPosts = [
     excerpt:
       "Signed a new lease in Hamilton or the wider Waikato? Here's the full picture of what a commercial move actually involves, from first planning call to Monday morning.",
   },
+  {
+    slug: "friday-night-saturday-or-staged-auckland-office-move-timing",
+    title: "Friday Night, Saturday, or Staged: Choosing the Right Window for Your Auckland Office Move",
+    seoTitle: "Office Move Timing Auckland | Specialist Movers",
+    publishedDate: "2026-12-20",
+    excerpt:
+      "Weekend, after-hours or staged weekday? Auckland office managers: here's how each approach affects downtime, crew hours and Monday morning readiness.",
+  },
 ] as const;

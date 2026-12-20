@@ -14,6 +14,7 @@ export const siteContentUpdatedIso = "2026-06-13";
  * baseline, which is still honest and still stable between builds.
  */
 const routeContentDates: Record<string, string> = {
+  "/blog/friday-night-saturday-or-staged-auckland-office-move-timing": "2026-12-20",
   "/blog/signing-the-lease-is-the-easy-part-waikato-office-relocation-guide": "2026-11-08",
   "/blog/downsizing-auckland-office-mid-lease": "2026-11-08",
   "/locations/drury": "2026-11-08",
